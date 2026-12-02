@@ -1,6 +1,6 @@
 {
   "name": "node-web-mvc",
-  "version": "3.3.33",
+  "version": "3.3.34",
   "description": "node spring mvc",
   "main": "./dist/index.js",
   "directories": {
