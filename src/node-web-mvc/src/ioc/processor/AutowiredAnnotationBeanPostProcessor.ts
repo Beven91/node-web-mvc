@@ -31,7 +31,7 @@ export default class AutowiredAnnotationBeanPostProcessor extends InstantiationA
       const optional = componentAnno.required === false;
       const clazzType = getBeanTypeByAnnotation(annotation);
       if (!clazzType) {
-        throw new BeanPropertyCreationException(definition, beanName, proprty, `beanName is null`);
+        throw new BeanPropertyCreationException(definition, beanName, proprty, `property's clazzType is null, please check the property type, maybe cycle dependency`);
       }
       pvs.push({
         optional,

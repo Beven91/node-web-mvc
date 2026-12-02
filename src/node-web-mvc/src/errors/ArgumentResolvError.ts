@@ -8,7 +8,7 @@ export default class ArgumentResolvError extends Exception {
     if (typeof ex === 'string') {
       super(ex);
     } else {
-      super(`Argumen '${name}' resolve error:\n ${ex.message}`);
+      super(`Argument '${name}' resolve error:\n ${ex.message}`);
       this.stack = ex.stack;
     }
   }

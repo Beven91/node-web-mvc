@@ -189,6 +189,9 @@ export default class SpringApplication {
 }
 
 function registerHotUpdate(app: SpringApplication, refreshLifecycle: SpringApplication['initializeApplication']) {
+  const runtime = {
+    needRefresh: false,
+  };
   hot
     .create(module)
     .clean()
@@ -196,6 +199,11 @@ function registerHotUpdate(app: SpringApplication, refreshLifecycle: SpringAppli
       const tracer = Tracer.getTracer(app.configurer.constructor);
       const filename = m?.filename;
       if (filename && tracer?.id === filename) {
+        runtime.needRefresh = true;
+      }
+    })
+    .allDone(() => {
+      if (runtime.needRefresh) {
         app.context?.getBeanFactory()?.destory?.();
         // 如果是配置文件更新，则需要重新初始化(并非重启服务，而是刷新掉上下文)
         refreshLifecycle();

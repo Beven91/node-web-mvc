@@ -240,6 +240,7 @@ export { default as DateConverter } from './serialization/date/DateConverter';
 export { default as DateTimeTextProvider } from './serialization/date/DateTimeTextProvider';
 export { default as Exception } from './errors/Exception';
 export { default as PathPattern } from './servlets/util/PathPattern';
+export { default as MultipartConfig } from './servlets/config/MultipartConfig';
 
 hot.create(module).accept(()=>{
 });

@@ -8,6 +8,7 @@ import { WorkerResponseValue } from './WorkerServerResponse';
 import WorkerInvoker, { ResolverWorker, RessolverWorkerOptions, WorkerResponseData } from './WorkerInvoker';
 import { MyGlobal } from '../../interface/MyGlobal';
 
+const runtimeInstances = new Map<string, Worker>();
 
 export default class WorkerResourceResolver implements ResourceResolver {
   private worker: ResolverWorker;
@@ -25,7 +26,18 @@ export default class WorkerResourceResolver implements ResourceResolver {
       options.workerData.rootDir = myGlobal.nodeWebMvcStarter.rootDir;
       options.workerData.outDir = myGlobal.nodeWebMvcStarter.outDir;
     }
+    const isDev = options.workerData.dev;
+    if (isDev) {
+      // 如果是开发模式，这里保证同个worker是有一个实例
+      if (runtimeInstances.has(workerJs)) {
+        this.worker = runtimeInstances.get(workerJs) as ResolverWorker;
+        return;
+      }
+    }
     this.worker = new Worker(require.resolve('./WorkerEntry'), options);
+    if (isDev) {
+      runtimeInstances.set(workerJs, this.worker);
+    }
   }
 
   private sendRequest(request: HttpServletRequest) {

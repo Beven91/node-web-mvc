@@ -132,7 +132,7 @@ export default abstract class AbstractBeanFactory implements BeanFactory {
     return instance;
   }
 
-  getBeansOfType<T extends abstract new() => any>(beanType: T) {
+  getBeansOfType<T extends abstract new(...args: any[]) => any>(beanType: T) {
     const result: InstanceType<T>[] = [];
     for (const beanInstance of this.beanInstancesCache.values()) {
       if (Javascript.createTyper(beanInstance.constructor).isType(beanType)) {
