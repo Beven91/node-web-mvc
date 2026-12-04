@@ -50,7 +50,7 @@ export class SpringBootApplication {
   excludeName?: string[];
 
   /**
-   * 要排除的扫描文件
+   * 要排除的扫描文件或者目录
    */
   excludeScan?: string | string[];
 
