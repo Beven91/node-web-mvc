@@ -10,6 +10,7 @@ if (data.dev) {
   // 热更新
   hot.run({
     cwd: [ process.cwd() ],
+    ...data.hotOptions,
   });
   hot.create(module).preend(() => {
     parentPort?.removeAllListeners('message');

@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import EventEmitter from 'events';
 import { IncomingMessage, ServerResponse } from 'http';
 import { TransferListItem, Worker, WorkerOptions } from 'worker_threads';
+import { HotOptions } from '../../hmr/src';
 
 export type WorkerResponseData =
   | { type: 'finished' }
@@ -36,6 +37,7 @@ export interface WorkDataInfo {
   outDir?: string
   workerJs: string;
   dev?: boolean
+  hotOptions?: HotOptions
 }
 
 export interface RessolverWorkerOptions extends WorkerOptions {

@@ -7,13 +7,14 @@ import HttpServletRequest from '../http/HttpServletRequest';
 import { WorkerResponseValue } from './WorkerServerResponse';
 import WorkerInvoker, { ResolverWorker, RessolverWorkerOptions, WorkerResponseData } from './WorkerInvoker';
 import { MyGlobal } from '../../interface/MyGlobal';
+import { HotOptions } from '../../hmr/src';
 
 const runtimeInstances = new Map<string, Worker>();
 
 export default class WorkerResourceResolver implements ResourceResolver {
   private worker: ResolverWorker;
 
-  constructor(workerJs: string) {
+  constructor(workerJs: string, initOptions?: { hot: HotOptions }) {
     const options: RessolverWorkerOptions = {};
     const myGlobal = global as MyGlobal;
     options.env = process.env;
@@ -22,6 +23,7 @@ export default class WorkerResourceResolver implements ResourceResolver {
     };
     if (myGlobal.nodeWebMvcStarter && path.extname(workerJs) == '.ts') {
       // 如果是开发模式
+      options.workerData.hotOptions = initOptions?.hot;
       options.workerData.dev = true;
       options.workerData.rootDir = myGlobal.nodeWebMvcStarter.rootDir;
       options.workerData.outDir = myGlobal.nodeWebMvcStarter.outDir;
